@@ -21,6 +21,10 @@ class RolesAndPermissionsSeeder extends Seeder
     {
         // إعادة تعيين cache الصلاحيات والأدوار
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        // صلاحيات إدارة المستخدمين والأدوار (جديد)
+        Permission::firstOrCreate(['name' => 'manage users and roles']);
+        // صلاحيات إدارة الأصول (جديد)
+        Permission::firstOrCreate(['name' => 'manage assets']);
 
         // 1. إنشاء الصلاحيات (Permissions)
         // صلاحيات إدارة الموظفين
@@ -48,6 +52,17 @@ class RolesAndPermissionsSeeder extends Seeder
         // صلاحيات إدارة الأقسام (جديد)
         Permission::firstOrCreate(['name' => 'manage departments']); // إدارة الأقسام
         Permission::firstOrCreate(['name' => 'manage designations']); // إدارة المسميات الوظيفية
+        // صلاحيات التقارير (جديد)
+        Permission::firstOrCreate(['name' => 'view reports']); // صلاحية عامة لعرض صفحة التقارير
+        Permission::firstOrCreate(['name' => 'view monthly attendance report']); // صلاحية خاصة لتقرير الحضور الشهري
+        Permission::firstOrCreate(['name' => 'view leave summary report']); // صلاحية جديدة لتقرير ملخص الإجازات
+        Permission::firstOrCreate(['name' => 'view daily attendance report']);
+
+
+        Permission::firstOrCreate(['name' => 'view activity log']);
+
+        Permission::firstOrCreate(['name' => 'manage leave balances']);
+        // Permission::create(['name' => 'manage settings']);
 
 
         // 2. إنشاء الأدوار وتعيين الصلاحيات لها
@@ -75,7 +90,11 @@ class RolesAndPermissionsSeeder extends Seeder
             'view documents',
             'upload document',
             'edit document',
-            'delete document' // المدير يمكنه إدارة المستندات
+            'delete document', // المدير يمكنه إدارة المستندات
+            'view reports',
+            'view monthly attendance report',
+            'view leave summary report', // يمكن للمدير رؤية ملخص الإجازات
+            'manage assets',
         ]);
 
         // دور الموظف: يمكنه فقط عرض الموظفين (أو لا شيء، حسب متطلباتك)
@@ -90,7 +109,10 @@ class RolesAndPermissionsSeeder extends Seeder
             'view leaves',
             'create leave request', // صلاحيات الإجازات للموظف
             'view documents', // يمكن للموظف رؤية مستنداته الخاصة
-            'upload document' // يمكن للموظف رفع مستندات تخصه
+            'upload document', // يمكن للموظف رفع مستندات تخصه
+            // الموظف العادي قد لا يحتاج لرؤية التقارير، أو يمكن منحه صلاحيات لتقارير محددة تخصه فقط
+            // 'view reports', // إذا أردت أن يرى صفحة التقارير
+            // 'view my attendance report', // صلاحية لتقرير حضور خاص به
         ]);
 
         // 3. تعيين دور 'admin' للمستخدم الأول (غالباً المستخدم الذي قمت بإنشائه)

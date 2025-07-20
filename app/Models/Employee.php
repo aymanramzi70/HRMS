@@ -6,11 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo; // استيراد BelongsTo
 use Illuminate\Database\Eloquent\Relations\HasMany;   // استيراد HasMany
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
 
 
 class Employee extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $fillable = [
         'user_id',
@@ -45,6 +47,11 @@ class Employee extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function leaveBalances(): HasMany // <--- أضف هذه الدالة
+    {
+        return $this->hasMany(LeaveBalance::class);
+    }
+
     public function leaves(): HasMany // <--- أضف هذه الدالة
     {
         return $this->hasMany(Leave::class);
@@ -61,6 +68,13 @@ class Employee extends Model
     public function designation(): BelongsTo // <--- إضافة العلاقة مع مسمى وظيفي
     {
         return $this->belongsTo(Designation::class);
+    }
+    public function getActivitylogOptions(): LogOptions // <--- أضف هذه الدالة
+    {
+        return LogOptions::defaults()
+            ->logFillable() // سجل جميع الأعمدة التي يمكن تعبئتها (fillable)
+            ->logOnlyDirty() // سجل فقط الأعمدة التي تم تغييرها
+            ->dontSubmitEmptyLogs(); // لا تسجل إذا لم يكن هناك تغيير
     }
 }
 // namespace App\Models;

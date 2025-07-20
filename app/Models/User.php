@@ -8,12 +8,16 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Database\Eloquent\Relations\HasOne; // استيراد HasOne
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
+
+
 
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasRoles;
+    use HasFactory, Notifiable, HasRoles, LogsActivity;
 
     /**
      * The attributes that are mass assignable.
@@ -57,5 +61,12 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function getActivitylogOptions(): LogOptions // <--- أضف هذه الدالة
+    {
+        return LogOptions::defaults()
+            ->logFillable() // سجل جميع الأعمدة التي يمكن تعبئتها (fillable)
+            ->logOnlyDirty() // سجل فقط الأعمدة التي تم تغييرها
+            ->dontSubmitEmptyLogs(); // لا تسجل إذا لم يكن هناك تغيير
     }
 }

@@ -1,7 +1,6 @@
-import defaultTheme from 'tailwindcss/defaultTheme';
-import forms from '@tailwindcss/forms';
-
 /** @type {import('tailwindcss').Config} */
+import defaultTheme from 'tailwindcss/defaultTheme'; // تأكد من وجود هذا السطر
+
 export default {
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
@@ -12,10 +11,32 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Cairo', ...defaultTheme.fontFamily.sans], // <--- أضف هذا السطر
             },
         },
     },
 
-    plugins: [forms],
+    plugins: [require('@tailwindcss/forms')],
 };
+
+// import defaultTheme from 'tailwindcss/defaultTheme';
+// import forms from '@tailwindcss/forms';
+
+// /** @type {import('tailwindcss').Config} */
+// export default {
+//     content: [
+//         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
+//         './storage/framework/views/*.php',
+//         './resources/views/**/*.blade.php',
+//     ],
+
+//     theme: {
+//         extend: {
+//             fontFamily: {
+//                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+//             },
+//         },
+//     },
+
+//     plugins: [forms],
+// };

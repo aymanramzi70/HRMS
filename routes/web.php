@@ -10,6 +10,15 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DepartmentController; // استيراد متحكم الأقسام
 use App\Http\Controllers\DesignationController; // استيراد متحكم المسميات الوظيفية
+use App\Http\Controllers\NotificationController; // استيراد متحكم الإشعارات
+use App\Http\Controllers\ReportController; // استيراد متحكم التقارير
+use App\Http\Controllers\UserController; // استيراد متحكم المستخدمين
+use App\Http\Controllers\AssetController; // <--- لا تنسَ استيراد المتحكم الجديد
+use App\Http\Controllers\Admin\SettingController; // <--- لا تنسَ استيراد المتحكم
+use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\LeaveBalanceController;
+
+
 
 /*
 |--------------------------------------------------------------------------
@@ -30,13 +39,24 @@ Route::get('/', function () {
 // مسار لوحة التحكم، يتطلب مصادقة وتحقق من البريد الإلكتروني
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
+
 // مجموعة المسارات التي تتطلب مصادقة المستخدم
 Route::middleware('auth')->group(function () {
-    // مسارات الملف الشخصي للمستخدم
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        // مسارات الإعدادات
+        Route::get('/settings', [SettingController::class, 'index'])->name('settings.index')->middleware('permission:manage settings'); // <--- أضف الـ middleware هنا
+        Route::put('/settings', [SettingController::class, 'update'])->name('settings.update')->middleware('permission:manage settings'); // <--- أضف الـ middleware هنا
+    });
+
+    // مسارات الملف الشخصي للمستخدم
+    // Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    // Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update'); // لتحديث معلومات المستخدم الأساسية
+    Route::patch('/profile/employee', [ProfileController::class, 'updateEmployeeProfile'])->name('profile.employee.update'); // مسار جديد لتحديث معلومات الموظف
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     // مسارات إدارة الموظفين مع تطبيق الصلاحيات
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees.index')->middleware('permission:view employees');
     Route::get('/employees/create', [EmployeeController::class, 'create'])->name('employees.create')->middleware('permission:create employee');
@@ -94,6 +114,50 @@ Route::middleware('auth')->group(function () {
     Route::put('/designations/{designation}', [DesignationController::class, 'update'])->name('designations.update')->middleware('permission:manage designations');
     Route::delete('/designations/{designation}', [DesignationController::class, 'destroy'])->name('designations.destroy')->middleware('permission:manage designations');
     // لا يوجد دالة show منفصلة للمسميات الوظيفية حالياً
+    // مسارات الإشعارات (جديد)
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/{notification}/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
+    Route::post('/notifications/mark-all-as-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');
+    // Report Routes (جديد)
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index')->middleware('permission:view reports');
+    Route::get('/reports/monthly-attendance', [ReportController::class, 'monthlyAttendance'])->name('reports.monthly_attendance')->middleware('permission:view monthly attendance report');
+    Route::get('/reports/monthly-attendance/export', [ReportController::class, 'exportMonthlyAttendance'])->name('reports.monthly_attendance.export')->middleware('permission:view monthly attendance report');
+    Route::get('/reports/monthly-attendance/export/pdf', [ReportController::class, 'exportMonthlyAttendancePdf'])->name('reports.monthly_attendance.export.pdf')->middleware('permission:view monthly attendance report'); // مسار جديد لتصدير PDF
+    Route::get('/reports/leave-summary', [ReportController::class, 'leaveSummary'])->name('reports.leave_summary')->middleware('permission:view leave summary report'); // مسار جديد لتقرير ملخص الإجازات
+    Route::get('/reports/leave-summary/export', [ReportController::class, 'exportLeaveSummary'])->name('reports.leave_summary.export')->middleware('permission:view leave summary report'); // تصدير Excel لملخص الإجازات
+    Route::get('/reports/leave-summary/export/pdf', [ReportController::class, 'exportLeaveSummaryPdf'])->name('reports.leave_summary.export.pdf')->middleware('permission:view leave summary report'); // تصدير PDF لملخص الإجازات
+    Route::get('/reports/daily-attendance-by-department', [ReportController::class, 'dailyAttendanceByDepartment'])->name('reports.daily_attendance_by_department')->middleware('permission:view daily attendance report');
+    Route::get('/reports/daily-attendance-by-department/export', [ReportController::class, 'exportDailyAttendanceByDepartment'])->name('reports.daily_attendance_by_department.export')->middleware('permission:view daily attendance report');
+    Route::get('/reports/daily-attendance-by-department/export/pdf', [ReportController::class, 'exportDailyAttendanceByDepartmentPdf'])->name('reports.daily_attendance_by_department.export.pdf')->middleware('permission:view daily attendance report');
+
+
+    // User Management Routes (جديد)
+    Route::get('/users', [UserController::class, 'index'])->name('users.index')->middleware('permission:manage users and roles');
+    Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit')->middleware('permission:manage users and roles');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update')->middleware('permission:manage users and roles');
+    // لا يوجد مسار create/store هنا لأن إنشاء المستخدم يتم عند إنشاء الموظف
+    Route::resource('assets', AssetController::class); // <--- أضف هذا السطر
+
+
+
+    // مسارات سجل النشاطات
+    Route::get('/activity-logs', [ActivityLogController::class, 'index'])
+        ->name('activity-logs.index')
+        ->middleware('permission:view activity log');
+
+    Route::get('/activity-logs/{activity}', [ActivityLogController::class, 'show'])
+        ->name('activity-logs.show')
+        ->middleware('permission:view activity log');
+
+    // Leave Balances Routes (جديد)
+    Route::resource('leave_balances', LeaveBalanceController::class)->middleware('permission:manage leave balances');
+    // Route::get('/leave_balances/{leaveBalance}/edit', [LeaveBalanceController::class, 'edit'])->name('leave_balances.edit')->middleware('permission:manage leave balances');
+    // Route::put('/leave_balances/{leaveBalance}', [LeaveBalanceController::class, 'update'])->name('leave_balances.update')->middleware('permission:manage leave balances');
+    // Route::delete('/leave_balances/{leaveBalance}', [LeaveBalanceController::class, 'destroy'])->name('leave_balances.destroy')->middleware('permission:manage leave balances');
+    // Route::get('/leave_balances/create', [LeaveBalanceController::class, 'create'])->name('leave_balances.create')->middleware('permission:manage leave balances');
+    // Route::post('/leave_balances', [LeaveBalanceController::class, 'store'])->name('leave_balances.store')->middleware('permission:manage leave balances');
+    Route::get('/leave_balances', [LeaveBalanceController::class, 'index'])->name('leave_balances.index')->middleware('permission:manage leave balances');
+    // Route::get('/my-leave-balances', [LeaveBalanceController::class, 'myLeaveBalances'])->name('leave_balances.my')->middleware('auth'); // مسار جديد لرؤية أرص
 });
 
 // مسار تبديل اللغة (خارج مجموعة المصادقة لأنه متاح للجميع)

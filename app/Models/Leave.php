@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
 
 class Leave extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $fillable = [
         'employee_id',
@@ -62,5 +64,12 @@ class Leave extends Model
     {
         $locale = app()->getLocale();
         return $this->leaveType ? $this->leaveType->{'name_' . $locale} : null;
+    }
+    public function getActivitylogOptions(): LogOptions // <--- أضف هذه الدالة
+    {
+        return LogOptions::defaults()
+            ->logFillable() // سجل جميع الأعمدة التي يمكن تعبئتها (fillable)
+            ->logOnlyDirty() // سجل فقط الأعمدة التي تم تغييرها
+            ->dontSubmitEmptyLogs(); // لا تسجل إذا لم يكن هناك تغيير
     }
 }

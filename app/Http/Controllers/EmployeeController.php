@@ -9,6 +9,7 @@ use App\Models\User; // استيراد نموذج المستخدم
 use Illuminate\Support\Facades\Hash; // لاستخدام Hash لتشفير كلمة المرور
 use App\Models\Department; // استيراد نموذج القسم
 use App\Models\Designation; // استيراد نموذج المسمى الوظيف
+use Carbon\Carbon;
 use Illuminate\Support\Str; // لاستخدام Str لتوليد كلمات مرور عشوائية
 
 
@@ -211,6 +212,46 @@ class EmployeeController extends Controller
     //     return redirect()->route('employees.index')->with('success', __('messages.Employee created successfully.'));
     // }
 
+    // public function store(Request $request)
+    // {
+    //     $validatedData = $request->validate([
+    //         'first_name_ar' => 'required|string|max:255',
+    //         'last_name_ar' => 'required|string|max:255',
+    //         'first_name_en' => 'required|string|max:255',
+    //         'last_name_en' => 'required|string|max:255',
+    //         'email' => 'required|string|email|max:255|unique:employees,email',
+    //         'phone_number' => 'nullable|string|max:20',
+    //         'address' => 'nullable|string|max:500',
+    //         'date_of_birth' => 'nullable|date',
+    //         'hire_date' => 'required|date',
+    //         'status' => ['required', Rule::in(['active', 'on_leave', 'terminated', 'resigned'])],
+    //         'department_id' => 'nullable|exists:departments,id', // قواعد جديدة
+    //         'designation_id' => 'nullable|exists:designations,id', // قواعد جديدة
+    //         'user_email' => 'nullable|string|email|max:255|unique:users,email',
+    //         'password' => 'nullable|string|min:8|confirmed',
+    //         'assign_user_account' => 'nullable',
+    //     ]);
+
+    //     $employee = Employee::create($validatedData);
+
+    //     if ($request->has('assign_user_account') && $request->assign_user_account === 'on') {
+    //         $userEmail = $validatedData['user_email'] ?? $validatedData['email'];
+    //         $password = $validatedData['password'] ?? Str::random(10);
+
+    //         $user = User::create([
+    //             'name' => $validatedData['first_name_en'] . ' ' . $validatedData['last_name_en'],
+    //             'email' => $userEmail,
+    //             'password' => Hash::make($password),
+    //         ]);
+
+    //         $user->assignRole('employee');
+
+    //         $employee->user_id = $user->id;
+    //         $employee->save();
+    //     }
+
+    //     return redirect()->route('employees.index')->with('success', __('messages.Employee created successfully.'));
+    // }
     public function store(Request $request)
     {
         $validatedData = $request->validate([
@@ -224,30 +265,32 @@ class EmployeeController extends Controller
             'date_of_birth' => 'nullable|date',
             'hire_date' => 'required|date',
             'status' => ['required', Rule::in(['active', 'on_leave', 'terminated', 'resigned'])],
-            'department_id' => 'nullable|exists:departments,id', // قواعد جديدة
-            'designation_id' => 'nullable|exists:designations,id', // قواعد جديدة
-            'user_email' => 'nullable|string|email|max:255|unique:users,email',
-            'password' => 'nullable|string|min:8|confirmed',
-            'assign_user_account' => 'nullable',
+            'department_id' => 'nullable|exists:departments,id',
+            'designation_id' => 'nullable|exists:designations,id',
+            // قواعد جديدة لحساب المستخدم (أصبحت إجبارية)
+            'user_email' => 'required|string|email|max:255|unique:users,email', // أصبح مطلوباً
+            'password' => 'required|string|min:8|confirmed', // أصبح مطلوباً
+            // 'assign_user_account' => 'nullable', // تم إزالة هذا الحقل من النموذج، لذا لا داعي لقاعدته هنا
         ]);
 
+        // إنشاء الموظف أولاً
         $employee = Employee::create($validatedData);
 
-        if ($request->has('assign_user_account') && $request->assign_user_account === 'on') {
-            $userEmail = $validatedData['user_email'] ?? $validatedData['email'];
-            $password = $validatedData['password'] ?? Str::random(10);
+        // إنشاء حساب المستخدم وربطه بالموظف (أصبح إجباريًا ودائمًا يتم تنفيذه)
+        $user = User::create([
+            'name' => $validatedData['first_name_en'] . ' ' . $validatedData['last_name_en'],
+            'email' => $validatedData['user_email'], // استخدام البريد الإلكتروني من حقل user_email
+            'password' => Hash::make($validatedData['password']),
+        ]);
 
-            $user = User::create([
-                'name' => $validatedData['first_name_en'] . ' ' . $validatedData['last_name_en'],
-                'email' => $userEmail,
-                'password' => Hash::make($password),
-            ]);
+        // تعيين دور 'employee' للمستخدم الجديد تلقائياً
+        $user->assignRole('employee');
 
-            $user->assignRole('employee');
+        // ربط الموظف بحساب المستخدم الذي تم إنشاؤه
+        $employee->user_id = $user->id;
+        $employee->save();
 
-            $employee->user_id = $user->id;
-            $employee->save();
-        }
+        // يمكنك هنا إرسال بريد إلكتروني للموظف بمعلومات تسجيل الدخول
 
         return redirect()->route('employees.index')->with('success', __('messages.Employee created successfully.'));
     }
@@ -258,7 +301,9 @@ class EmployeeController extends Controller
      */
     public function show(Employee $employee)
     {
-        $employee->load(['department', 'designation']);
+        $employee->load(['department', 'designation', 'leaveBalances' => function ($query) { // <--- أضفت leaveBalances هنا
+            $query->where('year', Carbon::now()->year)->with('leaveType'); // جلب أرصدة السنة الحالية ونوع الإجازة
+        }]);
         return view('employees.show', compact('employee'));
     }
 
@@ -269,7 +314,7 @@ class EmployeeController extends Controller
     {
         $departments = Department::all(); // جلب جميع الأقسام
         $designations = Designation::all(); // جلب جميع المسميات الوظيفية
-        return view('employees.edit', compact('employee'));
+        return view('employees.edit', compact('employee', 'departments', 'designations')); // وتمريرها هنا
     }
 
     /**
@@ -364,6 +409,77 @@ class EmployeeController extends Controller
 
     //     return redirect()->route('employees.index')->with('success', __('messages.Employee updated successfully.'));
     // }
+    // public function update(Request $request, Employee $employee)
+    // {
+    //     $validatedData = $request->validate([
+    //         'first_name_ar' => 'required|string|max:255',
+    //         'last_name_ar' => 'required|string|max:255',
+    //         'first_name_en' => 'required|string|max:255',
+    //         'last_name_en' => 'required|string|max:255',
+    //         'email' => ['required', 'string', 'email', 'max:255', Rule::unique('employees')->ignore($employee->id)],
+    //         'phone_number' => 'nullable|string|max:20',
+    //         'address' => 'nullable|string|max:500',
+    //         'date_of_birth' => 'nullable|date',
+    //         'hire_date' => 'required|date',
+    //         'status' => ['required', Rule::in(['active', 'on_leave', 'terminated', 'resigned'])],
+    //         'department_id' => 'nullable|exists:departments,id', // قواعد جديدة
+    //         'designation_id' => 'nullable|exists:designations,id', // قواعد جديدة
+    //         'user_email_update' => ['nullable', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($employee->user->id ?? null)],
+    //         'password_update' => 'nullable|string|min:8|confirmed',
+    //     ]);
+
+    //     $employee->update($validatedData);
+
+    //     if ($employee->user) {
+    //         $user = $employee->user;
+    //         if (isset($validatedData['user_email_update']) && !empty($validatedData['user_email_update'])) {
+    //             $user->email = $validatedData['user_email_update'];
+    //         }
+    //         if (isset($validatedData['password_update']) && !empty($validatedData['password_update'])) {
+    //             $user->password = Hash::make($validatedData['password_update']);
+    //         }
+    //         $user->name = $validatedData['first_name_en'] . ' ' . $validatedData['last_name_en'];
+    //         $user->save();
+    //     }
+
+    //     return redirect()->route('employees.index')->with('success', __('messages.Employee updated successfully.'));
+    // }
+    // public function update(Request $request, Employee $employee)
+    // {
+    //     $validatedData = $request->validate([
+    //         'first_name_ar' => 'required|string|max:255',
+    //         'last_name_ar' => 'required|string|max:255',
+    //         'first_name_en' => 'required|string|max:255',
+    //         'last_name_en' => 'required|string|max:255',
+    //         'email' => ['required', 'string', 'email', 'max:255', Rule::unique('employees')->ignore($employee->id)],
+    //         'phone_number' => 'nullable|string|max:20',
+    //         'address' => 'nullable|string|max:500',
+    //         'date_of_birth' => 'nullable|date',
+    //         'hire_date' => 'required|date',
+    //         'status' => ['required', Rule::in(['active', 'on_leave', 'terminated', 'resigned'])],
+    //         'department_id' => 'nullable|exists:departments,id',
+    //         'designation_id' => 'nullable|exists:designations,id',
+    //         // قواعد لتحديث بيانات المستخدم المرتبط (إذا كان موجوداً)
+    //         'user_email_update' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($employee->user->id ?? null)], // أصبح مطلوباً
+    //         'password_update' => 'nullable|string|min:8|confirmed', // لا يزال اختياريًا للتحديث
+    //     ]);
+
+    //     $employee->update($validatedData);
+
+    //     // تحديث حساب المستخدم المرتبط (يجب أن يكون موجوداً الآن دائماً)
+    //     if ($employee->user) { // هذا الشرط سيظل صحيحاً دائماً الآن
+    //         $user = $employee->user;
+    //         $user->email = $validatedData['user_email_update']; // تحديث البريد الإلكتروني
+    //         if (isset($validatedData['password_update']) && !empty($validatedData['password_update'])) {
+    //             $user->password = Hash::make($validatedData['password_update']);
+    //         }
+    //         $user->name = $validatedData['first_name_en'] . ' ' . $validatedData['last_name_en']; // تحديث اسم المستخدم أيضاً
+    //         $user->save();
+    //     }
+
+    //     return redirect()->route('employees.index')->with('success', __('messages.Employee updated successfully.'));
+    // }
+
     public function update(Request $request, Employee $employee)
     {
         $validatedData = $request->validate([
@@ -377,29 +493,30 @@ class EmployeeController extends Controller
             'date_of_birth' => 'nullable|date',
             'hire_date' => 'required|date',
             'status' => ['required', Rule::in(['active', 'on_leave', 'terminated', 'resigned'])],
-            'department_id' => 'nullable|exists:departments,id', // قواعد جديدة
-            'designation_id' => 'nullable|exists:designations,id', // قواعد جديدة
-            'user_email_update' => ['nullable', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($employee->user->id ?? null)],
-            'password_update' => 'nullable|string|min:8|confirmed',
+            'department_id' => 'nullable|exists:departments,id',
+            'designation_id' => 'nullable|exists:designations,id',
+            // قواعد لتحديث بيانات المستخدم المرتبط (اختيارية لكلمة المرور)
+            'user_email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($employee->user->id ?? null)],
+            'password' => 'nullable|string|min:8|confirmed', // <--- أصبح nullable هنا
         ]);
 
         $employee->update($validatedData);
 
+        // تحديث حساب المستخدم المرتبط
         if ($employee->user) {
             $user = $employee->user;
-            if (isset($validatedData['user_email_update']) && !empty($validatedData['user_email_update'])) {
-                $user->email = $validatedData['user_email_update'];
+            $user->email = $validatedData['user_email']; // تحديث البريد الإلكتروني (مطلوب دائمًا)
+            $user->name = $validatedData['first_name_en'] . ' ' . $validatedData['last_name_en']; // تحديث الاسم
+
+            // فقط قم بتحديث كلمة المرور إذا تم تقديمها في النموذج
+            if (isset($validatedData['password']) && !empty($validatedData['password'])) {
+                $user->password = Hash::make($validatedData['password']);
             }
-            if (isset($validatedData['password_update']) && !empty($validatedData['password_update'])) {
-                $user->password = Hash::make($validatedData['password_update']);
-            }
-            $user->name = $validatedData['first_name_en'] . ' ' . $validatedData['last_name_en'];
             $user->save();
         }
 
         return redirect()->route('employees.index')->with('success', __('messages.Employee updated successfully.'));
     }
-
     /**
      * Remove the specified resource from storage.
      */

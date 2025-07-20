@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
 
 class Attendance extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $fillable = [
         'employee_id',
@@ -24,6 +26,13 @@ class Attendance extends Model
     public function employee()
     {
         return $this->belongsTo(Employee::class);
+    }
+    public function getActivitylogOptions(): LogOptions // <--- أضف هذه الدالة
+    {
+        return LogOptions::defaults()
+            ->logFillable() // سجل جميع الأعمدة التي يمكن تعبئتها (fillable)
+            ->logOnlyDirty() // سجل فقط الأعمدة التي تم تغييرها
+            ->dontSubmitEmptyLogs(); // لا تسجل إذا لم يكن هناك تغيير
     }
 }
 // namespace App\Models;
