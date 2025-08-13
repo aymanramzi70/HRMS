@@ -8,11 +8,9 @@
     <title>{{ __('messages.Daily Attendance Report') }}</title>
 
     <style>
-        /* تعريف الخطوط المضمنة لـ Dompdf (إذا تم تثبيتها بـ dompdf:install-font) */
         @font-face {
             font-family: 'Amiri';
             src: url('{{ public_path('fonts/Amiri-Regular.ttf') }}') format('truetype');
-            /* تأكد من المسار الصحيح */
             font-weight: normal;
             font-style: normal;
         }
@@ -20,20 +18,16 @@
         @font-face {
             font-family: 'Amiri';
             src: url('{{ public_path('fonts/Amiri-Bold.ttf') }}') format('truetype');
-            /* تأكد من المسار الصحيح */
             font-weight: bold;
             font-style: normal;
         }
 
         body {
             font-family: 'Amiri', sans-serif;
-            /* استخدم Amiri كخط افتراضي يدعم العربية */
             font-size: 10pt;
             margin: 40px;
             direction: rtl !important;
-            /* فرض الاتجاه من اليمين لليسار */
             text-align: right !important;
-            /* فرض المحاذاة لليمين */
         }
 
         h1,
@@ -55,7 +49,6 @@
             border: 1px solid #ddd;
             padding: 8px;
             text-align: right;
-            /* المحاذاة لليمين داخل الجداول */
         }
 
         th {

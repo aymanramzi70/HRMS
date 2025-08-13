@@ -7,10 +7,9 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg"> {{-- Shadow-xl for overall card --}}
+            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
 
-                    {{-- Flash Messages --}}
                     @if (session('success'))
                         <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded-md" role="alert">
                             <p class="font-bold">{{ __('messages.Success!') }}</p>
@@ -24,20 +23,19 @@
                         </div>
                     @endif
 
-                    <h3 class="text-2xl font-bold text-gray-800 mb-6">{{ __('messages.Asset Details') }}</h3> {{-- Added a title for the section --}}
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">{{ __('messages.Asset Details') }}</h3>
 
                     <form method="POST" action="{{ route('assets.update', $asset->id) }}">
                         @csrf
                         @method('PUT')
 
-                        {{-- Include Asset Form Partial --}}
-                        <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50"> {{-- Added styling to the partial container --}}
+                        <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50">
                             <h4 class="text-xl font-semibold text-gray-800 mb-6 border-b pb-4">{{ __('messages.Asset Information') }}</h4>
-                            @include('assets.partials.form', ['asset' => $asset, 'employees' => $employees]) {{-- Make sure $employees is passed from controller --}}
+                            @include('assets.partials.form', ['asset' => $asset, 'employees' => $employees])
                         </div>
 
-                        <div class="flex items-center justify-end mt-6"> {{-- Increased margin-top for button --}}
-                            <x-primary-button class="ms-4 bg-indigo-600 hover:bg-indigo-700"> {{-- Changed button color --}}
+                        <div class="flex items-center justify-end mt-6">
+                            <x-primary-button class="ms-4 bg-indigo-600 hover:bg-indigo-700">
                                 <i class="fas fa-save mr-2"></i> {{ __('messages.Update Asset') }}
                             </x-primary-button>
                         </div>

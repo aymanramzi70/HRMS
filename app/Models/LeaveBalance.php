@@ -1,16 +1,12 @@
 <?php
-
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Activitylog\Traits\LogsActivity; // لتسجيل الأنشطة
-use Spatie\Activitylog\LogOptions; // لتخصيص تسجيل الأنشطة
-
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
 class LeaveBalance extends Model
 {
-    use HasFactory, LogsActivity; // <--- أضف LogsActivity
-
+    use HasFactory, LogsActivity;
     /**
      * The attributes that are mass assignable.
      *
@@ -23,7 +19,6 @@ class LeaveBalance extends Model
         'total_days',
         'used_days',
     ];
-
     /**
      * The attributes that should be cast.
      *
@@ -33,7 +28,6 @@ class LeaveBalance extends Model
         'total_days' => 'decimal:2',
         'used_days' => 'decimal:2',
     ];
-
     /**
      * Get the employee that owns the leave balance.
      */
@@ -41,7 +35,6 @@ class LeaveBalance extends Model
     {
         return $this->belongsTo(Employee::class);
     }
-
     /**
      * Get the leave type that owns the leave balance.
      */
@@ -49,11 +42,10 @@ class LeaveBalance extends Model
     {
         return $this->belongsTo(LeaveType::class);
     }
-
     /**
      * Get the options for logging the activity.
      */
-    public function getActivitylogOptions(): LogOptions // <--- أضف هذه الدالة لتسجيل الأنشطة
+    public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
             ->logFillable()

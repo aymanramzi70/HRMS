@@ -15,7 +15,6 @@
                     <h3 class="text-2xl font-bold text-gray-800 mb-6">
                         {{ __('messages.Generate Daily Attendance Report') }}</h3>
 
-                    {{-- Filter Form for Daily Attendance Report --}}
                     <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50">
                         <form method="GET" action="{{ route('reports.daily_attendance_by_department') }}">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -91,7 +90,6 @@
                             </div>
                         </div>
 
-                        {{-- Department-wise Breakdown --}}
                         @foreach ($reportData as $departmentData)
                             <div class="mb-8 p-6 border rounded-lg shadow-sm bg-white">
                                 <h4 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-3">

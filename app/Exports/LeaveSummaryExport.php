@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Exports;
-
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -10,16 +8,13 @@ use Maatwebsite\Excel\Concerns\WithTitle;
 use Illuminate\Support\Collection; // استيراد Collection
 use App\Models\Leave;
 use Carbon\Carbon;
-
 class LeaveSummaryExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize, WithTitle
 {
     protected $leaves;
-
     public function __construct(Collection $leaves)
     {
         $this->leaves = $leaves;
     }
-
     /**
      * @return \Illuminate\Support\Collection
      */
@@ -27,7 +22,6 @@ class LeaveSummaryExport implements FromCollection, WithHeadings, WithMapping, S
     {
         return $this->leaves;
     }
-
     /**
      * @return array
      */
@@ -47,7 +41,6 @@ class LeaveSummaryExport implements FromCollection, WithHeadings, WithMapping, S
             __('messages.Requested On'),
         ];
     }
-
     /**
      * @param Leave $leave
      * @return array
@@ -68,7 +61,6 @@ class LeaveSummaryExport implements FromCollection, WithHeadings, WithMapping, S
             $leave->created_at->format('Y-m-d H:i'),
         ];
     }
-
     /**
      * @return string
      */
@@ -77,5 +69,4 @@ class LeaveSummaryExport implements FromCollection, WithHeadings, WithMapping, S
         return __('messages.Leave Summary Report');
     }
 }
-use App\Models\User; // استيراد نموذج المستخدم
-use Spatie\Permission\Models\Role; // استيراد نموذج الدور من Spatie
+

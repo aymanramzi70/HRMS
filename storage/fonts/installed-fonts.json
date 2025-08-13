@@ -5,5 +5,8 @@
     },
     "cairo-bold": {
         "normal": "cairo_bold_normal_6aa6a892651ac9f29ce488422d64bcca"
+    },
+    "amiri": {
+        "bold": "amiri_bold_6865554c5ab42e57d148ce7506809f6f"
     }
 }

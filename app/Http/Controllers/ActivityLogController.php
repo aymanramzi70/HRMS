@@ -1,12 +1,9 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
-use Illuminate\Support\Facades\Gate; // لضمان التحقق من الصلاحيات
-use App\Models\User; // لاستخدام نموذج المستخدم لجلب خيارات الفلترة
-
+use Illuminate\Support\Facades\Gate;
+use App\Models\User;
 class ActivityLogController extends Controller
 {
     /**
@@ -14,11 +11,8 @@ class ActivityLogController extends Controller
      */
     public function index(Request $request)
     {
-        Gate::authorize('view activity log'); // التأكد أن المستخدم لديه صلاحية رؤية سجل النشاط
-
+        Gate::authorize('view activity log');
         $query = Activity::query();
-
-        // فلاتر البحث
         if ($request->has('search') && !empty($request->search)) {
             $searchTerm = $request->search;
             $query->where(function ($q) use ($searchTerm) {
@@ -34,27 +28,21 @@ class ActivityLogController extends Controller
         if ($request->has('causer_id') && !empty($request->causer_id) && $request->causer_id !== 'all') {
             $query->where('causer_id', $request->causer_id);
         }
-
-        $activityLogs = $query->with('causer') // تحميل المستخدم الذي قام بالنشاط
-            ->latest() // الأحدث أولاً
-            ->paginate(15) // تقسيم لصفحات
-            ->withQueryString(); // للحفاظ على الفلاتر في الروابط
-
-        // جلب خيارات الفلاتر للواجهة
+        $activityLogs = $query->with('causer')
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
         $logNames = Activity::select('log_name')->distinct()->pluck('log_name')->toArray();
         $usersForFilter = User::select('id', 'name')->get();
-
         return view('activity_log.index', compact('activityLogs', 'logNames', 'usersForFilter'));
     }
-
     /**
      * Display the details of a specific activity log entry.
      */
-    public function show(Activity $activity) // استخدام Type Hinting للنموذج
+    public function show(Activity $activity)
     {
-        Gate::authorize('view activity log'); // التأكد من الصلاحية
-        $activity->load('causer'); // تحميل المستخدم الذي قام بالنشاط
-
+        Gate::authorize('view activity log');
+        $activity->load('causer');
         return view('activity_log.show', compact('activity'));
     }
 }

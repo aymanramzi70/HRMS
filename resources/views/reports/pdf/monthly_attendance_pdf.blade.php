@@ -186,20 +186,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> <!-- مهم جداً لـ Dompdf -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('messages.Monthly Attendance Report') }}</title> <!-- أو Leave Summary Report حسب الملف -->
+    <title>{{ __('messages.Monthly Attendance Report') }}</title>
 
-    <!-- تضمين خط Cairo من Google Fonts -->
-    {{-- <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"> --}}
 
     <style>
-        /* تعريف الخطوط المضمنة لـ Dompdf */
         @font-face {
             font-family: 'Cairo';
 
             src: local('Cairo'), local('cairo'), url('{{ storage_path('fonts/Cairo-Regular.ttf') }}') format('truetype');
-            /* تأكد من المسار الصحيح بعد التثبيت */
             font-weight: normal;
             font-style: normal;
         }
@@ -207,20 +203,16 @@
         @font-face {
             font-family: 'Cairo';
             src: src: local('Cairo'), local('cairo'), url('{{ storage_path('fonts/Cairo-Bold.ttf') }}') format('truetype');
-            /* تأكد من المسار الصحيح بعد التثبيت */
             font-weight: bold;
             font-style: normal;
         }
 
         body {
             font-family: 'Cairo', 'cairo';
-            /* استخدم Cairo كخط افتراضي يدعم العربية */
             font-size: 10pt;
             margin: 40px;
             direction: rtl !important;
-            /* فرض الاتجاه من اليمين لليسار */
             text-align: right !important;
-            /* فرض المحاذاة لليمين */
         }
 
         h1,
@@ -242,7 +234,6 @@
             border: 1px solid #ddd;
             padding: 8px;
             text-align: right;
-            /* المحاذاة لليمين داخل الجداول */
         }
 
         th {
@@ -261,7 +252,6 @@
             margin: 5px 0;
         }
 
-        /* Status colors for monthly_attendance_pdf */
         .status-present {
             background-color: #d4edda;
             color: #155724;
@@ -287,7 +277,6 @@
             color: #383d41;
         }
 
-        /* Status colors for leave_summary_pdf */
         .status-approved {
             background-color: #d4edda;
             color: #155724;

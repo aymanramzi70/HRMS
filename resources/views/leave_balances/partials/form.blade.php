@@ -1,5 +1,4 @@
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6"> {{-- Main grid for two columns --}}
-    {{-- Employee --}}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div>
         <x-input-label for="employee_id" :value="__('messages.Employee')" />
         <select id="employee_id" name="employee_id"
@@ -17,7 +16,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('employee_id')" />
     </div>
 
-    {{-- Leave Type --}}
     <div>
         <x-input-label for="leave_type_id" :value="__('messages.Leave Type')" />
         <select id="leave_type_id" name="leave_type_id"
@@ -34,7 +32,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('leave_type_id')" />
     </div>
 
-    {{-- Year --}}
     <div>
         <x-input-label for="year" :value="__('messages.Year')" />
         <select id="year" name="year"
@@ -50,7 +47,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('year')" />
     </div>
 
-    {{-- Total Days --}}
     <div>
         <x-input-label for="total_days" :value="__('messages.Total Days')" />
         <x-text-input id="total_days" name="total_days" type="number" step="0.01" min="0"
@@ -59,7 +55,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('total_days')" />
     </div>
 
-    {{-- Used Days --}}
     <div>
         <x-input-label for="used_days" :value="__('messages.Used Days')" />
         <x-text-input id="used_days" name="used_days" type="number" step="0.01" min="0"

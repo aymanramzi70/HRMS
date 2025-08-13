@@ -1,5 +1,4 @@
 <?php
-
 return [
     'Dashboard' => 'لوحة التحكم ',
     'Employees' => 'الموظفون',
@@ -140,14 +139,12 @@ return [
     'Check Out Now' => 'تسجيل الخروج الآن',
     'You are logged in!' => 'لقد قمت بتسجيل الدخول!',
     'Your user account is not linked to an employee profile. Please contact administration.' => 'حساب المستخدم الخاص بك غير مرتبط بملف موظف. يرجى الاتصال بالإدارة.',
-    // ... (الترجمات السابقة) ...
     'Create User Account for Employee' => 'إنشاء حساب مستخدم للموظف',
     'User Account Email' => 'بريد حساب المستخدم',
     'Leave empty to use employee\'s main email.' => 'اتركه فارغاً لاستخدام البريد الإلكتروني الأساسي للموظف.',
     'Password' => 'كلمة المرور',
     'Minimum 8 characters. Leave empty to auto-generate.' => '8 أحرف على الأقل. اتركه فارغاً للتوليد التلقائي.',
     'Confirm Password' => 'تأكيد كلمة المرور',
-    // ... (الترجمات السابقة) ...
     'Documents' => 'المستندات',
     'Manage Documents' => 'إدارة المستندات',
     'Upload New Document' => 'رفع مستند جديد',
@@ -173,8 +170,6 @@ return [
     'Document updated successfully.' => 'تم تحديث المستند بنجاح.',
     'Document deleted successfully.' => 'تم حذف المستند بنجاح.',
     'File not found.' => 'الملف غير موجود.',
-    // ...
-    // ... (الترجمات السابقة) ...
     'Departments' => 'الأقسام',
     'Manage Departments' => 'إدارة الأقسام',
     'Add New Department' => 'إضافة قسم جديد',
@@ -188,7 +183,6 @@ return [
     'Department created successfully.' => 'تم إنشاء القسم بنجاح.',
     'Department updated successfully.' => 'تم تحديث القسم بنجاح.',
     'Department deleted successfully.' => 'تم حذف القسم بنجاح.',
-
     'Designations' => 'المسميات الوظيفية',
     'Manage Designations' => 'إدارة المسميات الوظيفية',
     'Add New Designation' => 'إضافة مسمى وظيفي جديد',
@@ -202,7 +196,6 @@ return [
     'Designation created successfully.' => 'تم إنشاء المسمى الوظيفي بنجاح.',
     'Designation updated successfully.' => 'تم تحديث المسمى الوظيفي بنجاح.',
     'Designation deleted successfully.' => 'تم حذف المسمى الوظيفي بنجاح.',
-    // ... (الترجمات السابقة) ...
     'Department' => 'القسم',
     'Designation' => 'المسمى الوظيفي',
     'Select Department' => 'اختر القسم',
@@ -211,7 +204,6 @@ return [
     'All Designations' => 'جميع المسميات الوظيفية',
     'Apply Filters' => 'تطبيق المرشحات',
     'ID' => 'المعرف',
-    // ... (الترجمات السابقة) ...
     'Notifications' => 'الإشعارات',
     'New Leave Request' => 'طلب إجازة جديد',
     'Leave Status Updated' => 'تحديث حالة الإجازة',
@@ -231,7 +223,6 @@ return [
     'Read' => 'مقروء',
     'from' => 'من',
     'to' => 'إلى',
-    // ... (الترجمات السابقة) ...
     'Reports' => 'التقارير',
     'Generate Report' => 'إنشاء تقرير',
     'Monthly Attendance Report' => 'تقرير الحضور الشهري',
@@ -261,7 +252,6 @@ return [
     'Holiday Days' => 'أيام العطلات الرسمية',
     'Total Working Days in Month' => 'إجمالي أيام العمل في الشهر',
     'Weekend' => 'عطلة نهاية الأسبوع',
-    // ... (الترجمات السابقة) ...
     'User Management' => 'إدارة المستخدمين',
     'Manage Users and Roles' => 'إدارة المستخدمين والأدوار',
     'Name' => 'الاسم',
@@ -273,10 +263,10 @@ return [
     'You cannot edit your own admin role. Please ask another admin to do so.' => 'لا يمكنك تعديل دورك كمسؤول. يرجى طلب ذلك من مسؤول آخر.',
     'User updated successfully.' => 'تم تحديث المستخدم بنجاح.',
     'No users found.' => 'لم يتم العثور على مستخدمين.',
-    'Select a Role' => 'اختر دوراً', // جديد
-    'User Account Information' => 'معلومات حساب المستخدم', // جديد
-    'This email will be used for login.' => 'سيتم استخدام هذا البريد الإلكتروني لتسجيل الدخول.', // جديد
-    'Minimum 8 characters.' => '8 أحرف على الأقل.', // جديد
+    'Select a Role' => 'اختر دوراً',
+    'User Account Information' => 'معلومات حساب المستخدم',
+    'This email will be used for login.' => 'سيتم استخدام هذا البريد الإلكتروني لتسجيل الدخول.',
+    'Minimum 8 characters.' => '8 أحرف على الأقل.',
     'Employee Information' => 'معلومات الموظف',
     'Update your employee\'s profile information.' => 'تحديث معلومات ملف الموظف الخاص بك.',
     'Phone Number' => 'رقم الهاتف',
@@ -342,15 +332,14 @@ return [
     'Default Annual Leave Days' => 'أيام الإجازة السنوية الافتراضية',
     'Update Settings' => 'تحديث الإعدادات',
     'Settings updated successfully.' => 'تم تحديث الإعدادات بنجاح.',
-    'Settings' => 'الإعدادات', // للرابط في قائمة التنقل
-    // ... (الترجمات السابقة) ...
-    'Success!' => 'نجاح!', // جديد
-    'Error!' => 'خطأ!', // جديد
-    'Check In' => 'تسجيل دخول', // تم تغييرها من تسجيل الدخول الآن
-    'Check Out' => 'تسجيل خروج', // تم تغييرها من تسجيل الخروج الآن
-    'View' => 'عرض', // للتأكد
-    'You are logged in!' => 'لقد قمت بتسجيل الدخول!', // للتأكد
-    'Your user account is not linked to an employee profile. Please contact administration.' => 'حساب المستخدم الخاص بك غير مرتبط بملف موظف. يرجى الاتصال بالإدارة.', // للتأكد
+    'Settings' => 'الإعدادات',
+    'Success!' => 'نجاح!',
+    'Error!' => 'خطأ!',
+    'Check In' => 'تسجيل دخول',
+    'Check Out' => 'تسجيل خروج',
+    'View' => 'عرض',
+    'You are logged in!' => 'لقد قمت بتسجيل الدخول!',
+    'Your user account is not linked to an employee profile. Please contact administration.' => 'حساب المستخدم الخاص بك غير مرتبط بملف موظف. يرجى الاتصال بالإدارة.',
     'Select a single role for the user.' => 'اختر دوراً واحداً للمستخدم.',
     'Employee Details' => 'تفاصيل الموظف',
     'Personal & Employment Information' => 'المعلومات الشخصية والوظيفية',
@@ -410,8 +399,8 @@ return [
     'Current Password' => 'كلمة المرور الحالية',
     'New Password' => 'كلمة المرور الجديدة',
     'Confirm Password' => 'تأكيد كلمة المرور',
-    'Save' => 'حفظ', // للتأكد
-    'Saved.' => 'تم الحفظ.', // للتأكد
+    'Save' => 'حفظ',
+    'Saved.' => 'تم الحفظ.',
     'Profile Information' => 'معلومات الملف الشخصي',
     'Update your account\'s profile information and email address.' => 'تحديث معلومات ملف حسابك وعنوان البريد الإلكتروني.',
     'Your email address is unverified.' => 'عنوان بريدك الإلكتروني غير مؤكد.',
@@ -438,7 +427,7 @@ return [
     'Activity Log Entry Details' => 'تفاصيل إدخال سجل النشاط',
     'Properties' => 'الخصائص',
     'Back to Activity Log' => 'العودة إلى سجل النشاط',
-    'Leave empty to keep current password.' => 'اتركه فارغاً للاحتفاظ بكلمة المرور الحالية.', // تم تعديلها
+    'Leave empty to keep current password.' => 'اتركه فارغاً للاحتفاظ بكلمة المرور الحالية.',
     'Leave Balances' => 'أرصدة الإجازات',
     'Add New Leave Balance' => 'إضافة رصيد إجازة جديد',
     'Manage Leave Balances' => 'إدارة أرصدة الإجازات',
@@ -464,53 +453,8 @@ return [
     'My Leave Balances' => 'أرصدة إجازاتي',
     'Days' => 'أيام',
     'No leave balances found for this year.' => 'لم يتم العثور على أرصدة إجازات لهذا العام.',
-    'Leave Balances' => 'أرصدة الإجازات', // إذا لم تكن موجودة بعد
-    'Used Days' => 'الأيام المستخدمة', // إذا لم تكن موجودة بعد
-    'Total Days' => 'إجمالي الأيام', // إذا لم تكن موجودة بعد
-    'Available Days' => 'الأيام المتاحة', // إذا لم تكن موجودة بعد
-
-
+    'Leave Balances' => 'أرصدة الإجازات',
+    'Used Days' => 'الأيام المستخدمة',
+    'Total Days' => 'إجمالي الأيام',
+    'Available Days' => 'الأيام المتاحة',
 ];
-// return [
-//     'Dashboard' => 'لوحة التحكم',
-//     'Employees' => 'الموظفون',
-//     'Employee List' => 'قائمة الموظفين',
-//     'Add New Employee' => 'إضافة موظف جديد',
-//     'Employee created successfully.' => 'تم إنشاء الموظف بنجاح.',
-//     'Employee updated successfully.' => 'تم تحديث بيانات الموظف بنجاح.',
-//     'Employee deleted successfully.' => 'تم حذف الموظف بنجاح.',
-//     'Name (AR)' => 'الاسم (عربي)',
-//     'Name (EN)' => 'الاسم (إنجليزي)',
-//     'Email' => 'البريد الإلكتروني',
-//     'Job Title' => 'المسمى الوظيفي',
-//     'Status' => 'الحالة',
-//     'Actions' => 'الإجراءات',
-//     'View' => 'عرض',
-//     'Edit' => 'تعديل',
-//     'Delete' => 'حذف',
-//     'Are you sure you want to delete this employee?' => 'هل أنت متأكد من حذف هذا الموظف؟',
-//     'First Name (AR)' => 'الاسم الأول (عربي)',
-//     'Last Name (AR)' => 'اسم العائلة (عربي)',
-//     'First Name (EN)' => 'الاسم الأول (إنجليزي)',
-//     'Last Name (EN)' => 'اسم العائلة (إنجليزي)',
-//     'Phone Number' => 'رقم الهاتف',
-//     'Address' => 'العنوان',
-//     'Date of Birth' => 'تاريخ الميلاد',
-//     'Hire Date' => 'تاريخ التوظيف',
-//     'Job Title (AR)' => 'المسمى الوظيفي (عربي)',
-//     'Job Title (EN)' => 'المسمى الوظيفي (إنجليزي)',
-//     'Department (AR)' => 'القسم (عربي)',
-//     'Department (إنجليزي)' => 'القسم (إنجليزي)',
-//     'Active' => 'نشط',
-//     'On Leave' => 'في إجازة',
-//     'Terminated' => 'منهي خدمته',
-//     'Resigned' => 'مستقيل',
-//     'Update Employee' => 'تحديث الموظف',
-//     'Employee Details' => 'تفاصيل الموظف',
-//     'Personal Information' => 'المعلومات الشخصية',
-//     'Employment Information' => 'معلومات التوظيف',
-//     'N/A' => 'غير متوفر',
-//     'Back to List' => 'العودة للقائمة',
-//     'You\'re logged in!' => 'انت مسجل دخول',
-
-// ];

@@ -1,5 +1,4 @@
 <?php
-
 return [
     'Dashboard' => 'Dashboard',
     'Employees' => 'Employees',
@@ -44,7 +43,7 @@ return [
     'All Statuses' => 'All Statuses',
     'Apply' => 'Apply',
     'No employees found.' => 'No employees found.',
-    'All Types' => 'All Types', // Added for leaves filter
+    'All Types' => 'All Types',
     'Attendance' => 'Attendance',
     'Attendance Records' => 'Attendance Records',
     'Manage Attendance' => 'Manage Attendance',
@@ -210,7 +209,6 @@ return [
     'Department created successfully.' => 'Department created successfully.',
     'Department updated successfully.' => 'Department updated updated.',
     'Department deleted successfully.' => 'Department deleted successfully.',
-
     'Designations' => 'Designations',
     'Manage Designations' => 'Manage Designations',
     'Add New Designation' => 'Add New Designation',
@@ -224,7 +222,6 @@ return [
     'Designation created successfully.' => 'Designation created successfully.',
     'Designation updated successfully.' => 'Designation updated successfully.',
     'Designation deleted successfully.' => 'Designation deleted successfully.',
-    // ... (الترجمات السابقة) ...
     'Department' => 'Department',
     'Designation' => 'Designation',
     'Select Department' => 'Select Department',
@@ -280,7 +277,6 @@ return [
     'Holiday Days' => 'Holiday Days',
     'Total Working Days in Month' => 'Total Working Days in Month',
     'weekend' => 'Weekend',
-    // ... (الترجمات السابقة) ...
     'User Management' => 'User Management',
     'Manage Users and Roles' => 'Manage Users and Roles',
     'Name' => 'Name',
@@ -292,10 +288,10 @@ return [
     'You cannot edit your own admin role. Please ask another admin to do so.' => 'You cannot edit your own admin role. Please ask another admin to do so.',
     'User updated successfully.' => 'User updated successfully.',
     'No users found.' => 'No users found.',
-    'Select a Role' => 'Select a Role', // جديد
-    'User Account Information' => 'User Account Information', // جديد
-    'This email will be used for login.' => 'This email will be used for login.', // جديد
-    'Minimum 8 characters.' => 'Minimum 8 characters.', // جديد
+    'Select a Role' => 'Select a Role',
+    'User Account Information' => 'User Account Information',
+    'This email will be used for login.' => 'This email will be used for login.',
+    'Minimum 8 characters.' => 'Minimum 8 characters.',
     'Employee Information' => 'Employee Information',
     'Update your employee\'s profile information.' => 'Update your employee\'s profile information.',
     'Phone Number' => 'Phone Number',
@@ -306,7 +302,6 @@ return [
     'Export to PDF' => 'Export to PDF',
     'Dates' => 'Dates',
     'Approved/Rejected By' => 'Approved/Rejected',
-    // ... (الترجمات السابقة) ...
     'Generate Monthly Attendance Report' => 'Generate Monthly Attendance Report',
     'Report for' => 'Report for',
     'Please select month and year to generate report.' => 'Please select month and year to generate report.',
@@ -362,15 +357,14 @@ return [
     'Default Annual Leave Days' => 'Default Annual Leave Days',
     'Update Settings' => 'Update Settings',
     'Settings updated successfully.' => 'Settings updated successfully.',
-    'Settings' => 'Settings', // للرابط في قائمة التنقل
-    // ... (الترجمات السابقة) ...
-    'Success!' => 'Success!', // جديد
-    'Error!' => 'Error!', // جديد
-    'Check In' => 'Check In', // تم تغييرها من تسجيل الدخول الآن
-    'Check Out' => 'Check Out', // تم تغييرها من تسجيل الخروج الآن
-    'View' => 'View', // للتأكد
-    'You are logged in!' => 'You are logged in!', // للتأكد
-    'Your user account is not linked to an employee profile. Please contact administration.' => 'Your user account is not linked to an employee profile. Please contact administration.', // للتأكد
+    'Settings' => 'Settings',
+    'Success!' => 'Success!',
+    'Error!' => 'Error!',
+    'Check In' => 'Check In',
+    'Check Out' => 'Check Out',
+    'View' => 'View',
+    'You are logged in!' => 'You are logged in!',
+    'Your user account is not linked to an employee profile. Please contact administration.' => 'Your user account is not linked to an employee profile. Please contact administration.',
     'Select a single role for the user.' => 'Select a single role for the user.',
     'Employee Details' => 'Employee Details',
     'Personal & Employment Information' => 'Personal & Employment Information',
@@ -410,8 +404,8 @@ return [
     'Current Password' => 'Current Password',
     'New Password' => 'New Password',
     'Confirm Password' => 'Confirm Password',
-    'Save' => 'Save', // للتأكد
-    'Saved.' => 'Saved.', // للتأكد
+    'Save' => 'Save',
+    'Saved.' => 'Saved.',
     'Profile Information' => 'Profile Information',
     'Update your account\'s profile information and email address.' => 'Update your account\'s profile information and email address.',
     'Your email address is unverified.' => 'Your email address is unverified.',
@@ -438,7 +432,7 @@ return [
     'Activity Log Entry Details' => 'Activity Log Entry Details',
     'Properties' => 'Properties',
     'Back to Activity Log' => 'Back to Activity Log',
-    'Leave empty to keep current password.' => 'Leave empty to keep current password.', // تم تعديلها
+    'Leave empty to keep current password.' => 'Leave empty to keep current password.',
     'Leave Balances' => 'Leave Balances',
     'Add New Leave Balance' => 'Add New Leave Balance',
     'Manage Leave Balances' => 'Manage Leave Balances',
@@ -464,54 +458,8 @@ return [
     'My Leave Balances' => 'My Leave Balances',
     'Days' => 'Days',
     'No leave balances found for this year.' => 'No leave balances found for this year.',
-    'Leave Balances' => 'Leave Balances', // إذا لم تكن موجودة بعد
-    'Used Days' => 'Used Days', // إذا لم تكن موجودة بعد
-    'Total Days' => 'Total Days', // إذا لم تكن موجودة بعد
+    'Leave Balances' => 'Leave Balances',
+    'Used Days' => 'Used Days',
+    'Total Days' => 'Total Days',
     'Available Days' => 'Available Days',
-
-
-
-
-
 ];
-// return [
-//     'Dashboard' => 'Dashboard',
-//     'Employees' => 'Employees',
-//     'Employee List' => 'Employee List',
-//     'Add New Employee' => 'Add New Employee',
-//     'Employee created successfully.' => 'Employee created successfully.',
-//     'Employee updated successfully.' => 'Employee updated successfully.',
-//     'Employee deleted successfully.' => 'Employee deleted successfully.',
-//     'Name (AR)' => 'Name (AR)',
-//     'Name (EN)' => 'Name (EN)',
-//     'Email' => 'Email',
-//     'Job Title' => 'Job Title',
-//     'Status' => 'Status',
-//     'Actions' => 'Actions',
-//     'View' => 'View',
-//     'Edit' => 'Edit',
-//     'Delete' => 'Delete',
-//     'Are you sure you want to delete this employee?' => 'Are you sure you want to delete this employee?',
-//     'First Name (AR)' => 'First Name (AR)',
-//     'Last Name (AR)' => 'Last Name (AR)',
-//     'First Name (EN)' => 'First Name (EN)',
-//     'Last Name (EN)' => 'Last Name (EN)',
-//     'Phone Number' => 'Phone Number',
-//     'Address' => 'Address',
-//     'Date of Birth' => 'Date of Birth',
-//     'Hire Date' => 'Hire Date',
-//     'Job Title (AR)' => 'Job Title (AR)',
-//     'Job Title (EN)' => 'Job Title (EN)',
-//     'Department (AR)' => 'Department (AR)',
-//     'Department (EN)' => 'Department (EN)',
-//     'Active' => 'Active',
-//     'On Leave' => 'On Leave',
-//     'Terminated' => 'Terminated',
-//     'Resigned' => 'Resigned',
-//     'Update Employee' => 'Update Employee',
-//     'Employee Details' => 'Employee Details',
-//     'Personal Information' => 'Personal Information',
-//     'Employment Information' => 'Employment Information',
-//     'N/A' => 'N/A',
-//     'Back to List' => 'Back to List',
-// ];

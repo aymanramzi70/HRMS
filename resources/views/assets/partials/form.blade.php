@@ -1,5 +1,4 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {{-- Asset Name --}}
     <div>
         <x-input-label for="name" :value="__('messages.Asset Name')" />
         <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $asset->name ?? '')" required
@@ -7,7 +6,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('name')" />
     </div>
 
-    {{-- Serial Number --}}
     <div>
         <x-input-label for="serial_number" :value="__('messages.Serial Number')" />
         <x-text-input id="serial_number" name="serial_number" type="text" class="mt-1 block w-full"
@@ -15,14 +13,12 @@
         <x-input-error class="mt-2" :messages="$errors->get('serial_number')" />
     </div>
 
-    {{-- Asset Tag --}}
     <div>
         <x-input-label for="asset_tag" :value="__('messages.Asset Tag')" />
         <x-text-input id="asset_tag" name="asset_tag" type="text" class="mt-1 block w-full" :value="old('asset_tag', $asset->asset_tag ?? '')" />
         <x-input-error class="mt-2" :messages="$errors->get('asset_tag')" />
     </div>
 
-    {{-- Purchase Price --}}
     <div>
         <x-input-label for="purchase_price" :value="__('messages.Purchase Price')" />
         <x-text-input id="purchase_price" name="purchase_price" type="number" step="0.01" min="0"
@@ -30,7 +26,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('purchase_price')" />
     </div>
 
-    {{-- Purchase Date --}}
     <div>
         <x-input-label for="purchase_date" :value="__('messages.Purchase Date')" />
         <x-text-input id="purchase_date" name="purchase_date" type="date" class="mt-1 block w-full"
@@ -38,7 +33,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('purchase_date')" />
     </div>
 
-    {{-- Status --}}
     <div>
         <x-input-label for="status" :value="__('messages.Status')" />
         <select id="status" name="status"
@@ -58,7 +52,6 @@
         <x-input-error :messages="$errors->get('status')" class="mt-2" />
     </div>
 
-    {{-- Assigned Employee --}}
     <div>
         <x-input-label for="employee_id" :value="__('messages.Assigned To Employee')" />
         <select id="employee_id" name="employee_id"
@@ -75,7 +68,6 @@
         <x-input-error :messages="$errors->get('employee_id')" class="mt-2" />
     </div>
 
-    {{-- Assigned Date --}}
     <div>
         <x-input-label for="assigned_date" :value="__('messages.Assigned Date')" />
         <x-text-input id="assigned_date" name="assigned_date" type="date" class="mt-1 block w-full"
@@ -83,7 +75,6 @@
         <x-input-error :messages="$errors->get('assigned_date')" class="mt-2" />
     </div>
 
-    {{-- Returned Date --}}
     <div>
         <x-input-label for="returned_date" :value="__('messages.Returned Date')" />
         <x-text-input id="returned_date" name="returned_date" type="date" class="mt-1 block w-full"
@@ -92,7 +83,6 @@
     </div>
 </div>
 
-{{-- Description --}}
 <div class="mt-4">
     <x-input-label for="description" :value="__('messages.Description')" />
     <textarea id="description" name="description" rows="4"

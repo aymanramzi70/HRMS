@@ -1,17 +1,13 @@
 <?php
-
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo; // استيراد BelongsTo
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
-
 class Document extends Model
 {
     use HasFactory, LogsActivity;
-
     protected $fillable = [
         'employee_id',
         'name_ar',
@@ -21,7 +17,6 @@ class Document extends Model
         'file_size',
         'description',
     ];
-
     /**
      * Get the employee that owns the document.
      */
@@ -29,11 +24,11 @@ class Document extends Model
     {
         return $this->belongsTo(Employee::class);
     }
-    public function getActivitylogOptions(): LogOptions // <--- أضف هذه الدالة
+    public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logFillable() // سجل جميع الأعمدة التي يمكن تعبئتها (fillable)
-            ->logOnlyDirty() // سجل فقط الأعمدة التي تم تغييرها
-            ->dontSubmitEmptyLogs(); // لا تسجل إذا لم يكن هناك تغيير
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs();
     }
 }

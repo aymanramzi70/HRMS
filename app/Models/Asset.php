@@ -1,16 +1,12 @@
 <?php
-
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
-
 class Asset extends Model
 {
     use HasFactory, LogsActivity;
-
     /**
      * The attributes that are mass assignable.
      *
@@ -28,13 +24,12 @@ class Asset extends Model
         'assigned_date',
         'returned_date',
     ];
-
     /**
      * The attributes that should be cast.
      *
      * @var array<string, string>
      */
-    protected $casts = [ // <--- أضف هذا الجزء
+    protected $casts = [
         'purchase_date' => 'datetime',
         'assigned_date' => 'datetime',
         'returned_date' => 'datetime',
@@ -46,11 +41,11 @@ class Asset extends Model
     {
         return $this->belongsTo(Employee::class);
     }
-    public function getActivitylogOptions(): LogOptions // <--- أضف هذه الدالة
+    public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logFillable() // سجل جميع الأعمدة التي يمكن تعبئتها (fillable)
-            ->logOnlyDirty() // سجل فقط الأعمدة التي تم تغييرها
-            ->dontSubmitEmptyLogs(); // لا تسجل إذا لم يكن هناك تغيير
+            ->logFillable() 
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs();
     }
 }

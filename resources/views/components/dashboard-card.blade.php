@@ -4,8 +4,6 @@
         <p class="text-3xl font-bold mt-1">{{ $value }}</p>
     </div>
     <div class="text-4xl opacity-70">
-        {{-- يمكن استخدام أيقونات FontAwesome أو Heroicons هنا --}}
-        {{-- مثال لأيقونات نصية بسيطة أو يمكنك استبدالها بـ SVG --}}
         @if ($icon == 'users')
             <i class="fas fa-users"></i>
         @elseif ($icon == 'calendar-alt')
@@ -19,7 +17,6 @@
         @elseif ($icon == 'calendar-days')
             <i class="fas fa-calendar-days"></i>
         @endif
-        {{-- For now, just a placeholder if icons aren't set up yet --}}
         <i class="fa-solid fa-{{ $icon }}"></i>
     </div>
 </div>

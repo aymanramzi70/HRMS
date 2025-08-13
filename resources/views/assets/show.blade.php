@@ -7,14 +7,13 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg"> {{-- Shadow-xl for overall card --}}
+            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
 
                     <h3 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-4">
-                        {{ __('messages.Asset Information') }}</h3> {{-- Added a main title for the section --}}
+                        {{ __('messages.Asset Information') }}</h3>
 
-                    {{-- General Information Section --}}
-                    <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50"> {{-- Card-like styling for sections --}}
+                    <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50">
                         <h4 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-3">
                             {{ __('messages.General Information') }}</h4>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
@@ -24,7 +23,7 @@
                             <p><strong>{{ __('messages.Asset Tag') }}:</strong>
                                 {{ $asset->asset_tag ?? __('messages.N/A') }}</p>
                             <p class="md:col-span-2"><strong>{{ __('messages.Description') }}:</strong>
-                                {{ $asset->description ?? __('messages.N/A') }}</p> {{-- Span two columns --}}
+                                {{ $asset->description ?? __('messages.N/A') }}</p>
                             <p><strong>{{ __('messages.Purchase Price') }}:</strong>
                                 {{ $asset->purchase_price ? number_format($asset->purchase_price, 2) : __('messages.N/A') }}
                             </p>
@@ -45,10 +44,9 @@
                         </div>
                     </div>
 
-                    {{-- Assignment Information Section --}}
-                    <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50"> {{-- Card-like styling for sections --}}
+                    <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50">
                         <h4 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-3">
-                            {{ __('messages.Assignment Information') }}</h4> {{-- New title for this section --}}
+                            {{ __('messages.Assignment Information') }}</h4>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
                             <p><strong>{{ __('messages.Assigned To Employee') }}:</strong>
                                 @if ($asset->employee)
@@ -67,10 +65,9 @@
                         </div>
                     </div>
 
-                    {{-- Audit Information Section --}}
-                    <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50"> {{-- Card-like styling for sections --}}
+                    <div class="mb-8 p-6 border rounded-lg shadow-sm bg-gray-50">
                         <h4 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-3">
-                            {{ __('messages.Audit Information') }}</h4> {{-- New title for this section --}}
+                            {{ __('messages.Audit Information') }}</h4>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
                             <p><strong>{{ __('messages.Created At') }}:</strong>
                                 {{ $asset->created_at->format('Y-m-d H:i') }}</p>
@@ -82,7 +79,6 @@
                     <div
                         class="mt-6 flex justify-end space-x-3 {{ app()->getLocale() == 'ar' ? 'flex-row-reverse space-x-reverse' : '' }}">
                         @can('manage assets')
-                            {{-- Can edit/delete --}}
                             <a href="{{ route('assets.edit', $asset->id) }}"
                                 class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring ring-indigo-300 disabled:opacity-25 transition ease-in-out duration-150">
                                 <i class="fas fa-edit mr-2"></i> {{ __('messages.Edit Asset') }}
@@ -108,69 +104,3 @@
         </div>
     </div>
 </x-app-layout>
-
-
-{{-- <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('messages.Asset Details') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 bg-white border-b border-gray-200">
-
-                    <div class="mb-4">
-                        <p><strong>{{ __('messages.Asset Name') }}:</strong> {{ $asset->name }}</p>
-                        <p><strong>{{ __('messages.Serial Number') }}:</strong>
-                            {{ $asset->serial_number ?? __('messages.N/A') }}</p>
-                        <p><strong>{{ __('messages.Asset Tag') }}:</strong>
-                            {{ $asset->asset_tag ?? __('messages.N/A') }}</p>
-                        <p><strong>{{ __('messages.Description') }}:</strong>
-                            {{ $asset->description ?? __('messages.N/A') }}</p>
-                        <p><strong>{{ __('messages.Purchase Price') }}:</strong>
-                            {{ $asset->purchase_price ? number_format($asset->purchase_price, 2) : __('messages.N/A') }}
-                        </p>
-                        <p><strong>{{ __('messages.Purchase Date') }}:</strong>
-                            {{ $asset->purchase_date ? $asset->purchase_date->format('Y-m-d') : __('messages.N/A') }}
-                        </p>
-                        <p><strong>{{ __('messages.Status') }}:</strong>
-                            {{ __('messages.' . ucfirst($asset->status)) }}</p>
-                        <p><strong>{{ __('messages.Assigned To Employee') }}:</strong>
-                            @if ($asset->employee)
-                                {{ $asset->employee->first_name_en }} {{ $asset->employee->last_name_en }}
-                                ({{ $asset->employee->first_name_ar }} {{ $asset->employee->last_name_ar }})
-                            @else
-                                {{ __('messages.Not Assigned') }}
-                            @endif
-                        </p>
-                        <p><strong>{{ __('messages.Assigned Date') }}:</strong>
-                            {{ $asset->assigned_date ? $asset->assigned_date->format('Y-m-d') : __('messages.N/A') }}
-                        </p>
-                        <p><strong>{{ __('messages.Returned Date') }}:</strong>
-                            {{ $asset->returned_date ? $asset->returned_date->format('Y-m-d') : __('messages.N/A') }}
-                        </p>
-                        <p><strong>{{ __('messages.Created At') }}:</strong>
-                            {{ $asset->created_at->format('Y-m-d H:i') }}</p>
-                        <p><strong>{{ __('messages.Updated At') }}:</strong>
-                            {{ $asset->updated_at->format('Y-m-d H:i') }}</p>
-                    </div>
-
-                    <div class="mt-6 flex justify-end">
-                        <a href="{{ route('assets.edit', $asset->id) }}"
-                            class="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded mr-2">
-                            {{ __('messages.Edit Asset') }}
-                        </a>
-                        <a href="{{ route('assets.index') }}"
-                            class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
-                            {{ __('messages.Back to List') }}
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-</x-app-layout> --}}

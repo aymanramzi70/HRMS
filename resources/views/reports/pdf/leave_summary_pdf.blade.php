@@ -1,66 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 
-{{-- <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('messages.Leave Summary Report') }}</title>
-    <style>
-        body {
-            font-family: 'DejaVu Sans', sans-serif;
-            /* أو أي خط يدعم العربية */
-            font-size: 10pt;
-            margin: 40px;
-            direction: {{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }};
-            text-align: {{ app()->getLocale() == 'ar' ? 'right' : 'left' }};
-        }
-
-        h1,
-        h2,
-        h3,
-        h4 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 20px;
-        }
-
-        th,
-        td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: {{ app()->getLocale() == 'ar' ? 'right' : 'left' }};
-        }
-
-        th {
-            background-color: #f2f2f2;
-        }
-
-        .status-approved {
-            background-color: #d4edda;
-            color: #155724;
-        }
-
-        .status-rejected {
-            background-color: #f8d7da;
-            color: #721c24;
-        }
-
-        .status-cancelled {
-            background-color: #e2e3e5;
-            color: #383d41;
-        }
-
-        .status-pending {
-            background-color: #fff3cd;
-            color: #856404;
-        }
-    </style>
-</head> --}}
 
 <head>
     <meta charset="UTF-8">
@@ -71,7 +11,6 @@
     <style>
         body {
             font-family: 'Cairo', sans-serif;
-            /* استخدم Cairo كخط افتراضي يدعم العربية */
             font-size: 10pt;
             margin: 40px;
             direction: {{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }};
@@ -115,7 +54,6 @@
             margin: 5px 0;
         }
 
-        /* Status colors for monthly_attendance_pdf */
         .status-present {
             background-color: #d4edda;
             color: #155724;
@@ -141,7 +79,6 @@
             color: #383d41;
         }
 
-        /* Status colors for leave_summary_pdf */
         .status-approved {
             background-color: #d4edda;
             color: #155724;
