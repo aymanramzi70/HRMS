@@ -1,8 +1,10 @@
-# HRMS System (Human Resources Management System)
+# 🧑‍💼 HRMS System (Human Resources Management System)
 
-A comprehensive and robust Human Resources Management System built with Laravel 11, designed to streamline HR operations, manage employee data, track attendance, handle leave requests, manage documents and assets, and provide insightful reports.
+A comprehensive and robust Human Resources Management System built with **Laravel 11**, designed to streamline HR operations, manage employee data, track attendance, handle leave requests, manage documents and assets, and provide insightful reports.
 
-## Table of Contents
+---
+
+## 📚 Table of Contents
 
 - [Features](#features)
 - [Technologies Used](#technologies-used)
@@ -14,218 +16,271 @@ A comprehensive and robust Human Resources Management System built with Laravel 
 - [License](#license)
 - [Contact](#contact)
 
-## Features
+---
 
-This HRMS system comes packed with a wide range of functionalities to manage human resources efficiently:
+## 🚀 Features
 
--   **Employee Management:**
-    -   Add, update, delete, and view comprehensive employee profiles.
-    -   Mandatory user account creation upon employee addition for system login.
-    -   Advanced search and filtering for employee records.
--   **Department & Designation Management:**
-    -   Dynamically manage organizational departments and job titles (designations).
-    -   Seamlessly link employees to their respective departments and designations.
--   **Attendance Management:**
-    -   Record and track employee check-in/check-out times.
-    -   Filter and view attendance records.
-    -   Role-based access control for attendance viewing (employees see their own, managers/admins see all).
--   **Leave Management:**
-    -   Employees can submit leave requests.
-    -   Admins/Managers can review, approve, or reject leave requests.
-    -   Automatic deduction/restoration of leave days from employee balances upon approval/cancellation.
--   **Leave Balance Management:**
-    -   Track annual, sick, and other leave balances for each employee per year.
-    -   View and manage total, used, and available leave days.
--   **Document Management:**
-    -   Securely upload, store, organize, and manage employee-related documents (contracts, certificates, IDs).
-    -   Download, edit metadata, and delete documents with proper permissions.
--   **Asset Management:**
-    -   Track company assets assigned to employees (laptops, phones, vehicles).
-    -   Manage asset status (available, assigned, maintenance, damaged, retired).
-    -   Link assets to specific employees.
--   **Role & Permission System (Spatie):**
-    -   Granular access control based on user roles (Admin, Manager, Employee).
-    -   UI for Admin to manage users and assign single roles.
--   **Multilingual Support:**
-    -   Seamless switching between Arabic (AR) and English (EN) interfaces.
--   **Dynamic Dashboard:**
-    -   Provides a personalized overview with key statistics and quick links tailored to each user's role.
--   **Advanced Reporting Module:**
-    -   Generate detailed reports including Monthly Attendance, Leave Summary, and Daily Attendance by Department.
-    -   Export reports to **Excel** and **PDF** formats.
--   **Self-Service Profile Management:**
-    -   Employees can update their own basic contact and personal information.
--   **Activity Log (Audit Trail - Spatie):**
-    -   Comprehensive logging of all significant user actions and system events for transparency and accountability.
-    -   View activity logs with filtering capabilities.
--   **General Settings:**
-    -   Admin interface to configure global system settings like company name and default leave days.
--   **Notification System:**
-    -   In-app and email notifications for important events (e.g., new leave request, leave status updates).
+This HRMS system includes a wide range of functionalities to manage human resources efficiently:
 
-## Technologies Used
+### ✅ Employee Management
 
--   **Backend Framework:** Laravel 11 (PHP)
--   **Database:** MySQL (Configurable)
--   **Frontend:** Blade Templates, Tailwind CSS, Alpine.js, Vite
--   **Authentication:** Laravel Breeze
--   **Roles & Permissions:** Spatie/Laravel-Permission
--   **Activity Logging:** Spatie/Laravel-Activitylog
--   **Excel Export:** Maatwebsite/Excel
--   **PDF Generation:** Barryvdh/Laravel-DomPDF
--   **Package Management:** Composer (PHP), npm (Node.js)
--   **Version Control:** Git
+- Add, update, delete, and view comprehensive employee profiles.
+- Mandatory user account creation upon employee addition.
+- Advanced search and filtering for employee records.
 
-## Installation & Setup
+### ✅ Department & Designation Management
 
-To get the HRMS System up and running on your local machine, follow these steps:
+- Manage organizational departments and job titles dynamically.
+- Link employees to their respective departments and designations.
 
-### Prerequisites
+### ✅ Attendance Management
 
-Ensure you have the following installed on your system:
+- Record and track employee check-in/check-out times.
+- Filter and view attendance records.
+- Role-based access: employees see their own, admins/managers see all.
 
--   **PHP:** >= 8.2
--   **Composer:** Latest version
--   **Node.js & npm:** Latest LTS version
--   **Database Server:** MySQL (recommended) or PostgreSQL, SQLite
--   **Web Server:** Nginx or Apache (Laravel's built-in development server is sufficient for local development)
--   **PHP Extensions:** `pdo`, `mbstring`, `gd`, `zip`, `fileinfo` (ensure `gd` is enabled in `php.ini` for PDF generation).
+### ✅ Leave Management
 
-### Installation Steps
+- Employees can submit leave requests.
+- Admins/Managers can approve or reject requests.
+- Automatic adjustment of leave balances.
 
-1.  **Clone the Repository:**
+### ✅ Leave Balance Tracking
+
+- Track annual, sick, and other leave types per year.
+- View total, used, and available days.
+
+### ✅ Document Management
+
+- Upload, organize, and manage employee-related documents.
+- Support for download, metadata editing, and deletion.
+
+### ✅ Asset Management
+
+- Track company assets (e.g., laptops, phones).
+- Manage asset lifecycle and assign to employees.
+
+### ✅ Roles & Permissions (Spatie)
+
+- Role-based access control: Admin, Manager, Employee.
+- Admin panel for managing user roles.
+
+### ✅ Multilingual Support
+
+- Switch between Arabic (AR) and English (EN) seamlessly.
+
+### ✅ Dynamic Dashboard
+
+- Personalized dashboards based on user role.
+
+### ✅ Advanced Reporting Module
+
+- Generate reports: Monthly Attendance, Leave Summary, Daily Attendance by Department.
+- Export reports to **Excel** and **PDF**.
+
+### ✅ Self-Service Profile Management
+
+- Employees can update their own personal information.
+
+### ✅ Activity Log (Spatie)
+
+- Track and filter user actions in the system.
+
+### ✅ System Settings
+
+- Admins can configure global settings (company name, leave days, etc.).
+
+### ✅ Notification System
+
+- In-app and email notifications for leave status and other events.
+
+---
+
+## 🧰 Technologies Used
+
+- **Backend:** Laravel 11 (PHP 8.2+)
+- **Database:** MySQL
+- **Frontend:** Blade, Tailwind CSS, Alpine.js, Vite
+- **Authentication:** Laravel Breeze
+- **Packages:**
+  - `spatie/laravel-permission` (Roles & Permissions)
+  - `spatie/laravel-activitylog` (Activity Log)
+  - `maatwebsite/excel` (Excel Export)
+  - `barryvdh/laravel-dompdf` (PDF Export)
+- **Package Management:** Composer, npm
+- **Version Control:** Git
+
+---
+
+## 🛠 Installation & Setup
+
+### 📋 Prerequisites
+
+Ensure your system includes:
+
+- PHP >= 8.2
+- Composer
+- Node.js & npm
+- MySQL (or PostgreSQL/SQLite)
+- Web server (Apache/Nginx or Laravel’s built-in server)
+- Required PHP extensions: `pdo`, `mbstring`, `gd`, `zip`, `fileinfo`
+
+### 🧪 Installation Steps
+
+1. **Clone the Repository:**
     ```bash
-    git clone [https://github.com/aymanramzi70/HRMS.git] (https://github.com/aymanramzi70/HRMS.git)
-    cd hrms-project
+    git clone https://github.com/aymanramzi70/HRMS.git
+    cd HRMS
     ```
 
-
-2.  **Install Composer Dependencies:**
+2. **Install Composer Dependencies:**
     ```bash
     composer install
     ```
 
-3.  **Install Node.js Dependencies:**
+3. **Install Node.js Dependencies:**
     ```bash
     npm install
     ```
 
-4.  **Configure `.env` File:**
-    -   Copy the example environment file:
-        ```bash
-        cp .env.example .env
-        ```
-    -   Open `.env` and update your database credentials, `APP_URL`, and mail settings:
-        ```dotenv
-        APP_NAME="HRMS System"
-        APP_URL=http://localhost:8000 # Or your local URL
+4. **Configure `.env` File:**
+    ```bash
+    cp .env.example .env
+    ```
 
-        DB_CONNECTION=mysql
-        DB_HOST=127.0.0.1
-        DB_PORT=3306
-        DB_DATABASE=hrms_db # Your database name
-        DB_USERNAME=root     # Your database username
-        DB_PASSWORD=         # Your database password
+    Edit your `.env` file with DB and mail settings:
 
-        # Mail Settings (Example with Mailtrap for testing)
-        MAIL_MAILER=smtp
-        MAIL_HOST=smtp.mailtrap.io
-        MAIL_PORT=2525
-        MAIL_USERNAME=your_mailtrap_username
-        MAIL_PASSWORD=your_mailtrap_password
-        MAIL_ENCRYPTION=tls
-        MAIL_FROM_ADDRESS="no-reply@hrms.com"
-        MAIL_FROM_NAME="${APP_NAME}"
-        ```
+    ```dotenv
+    APP_NAME="HRMS System"
+    APP_URL=http://localhost:8000
 
-5.  **Generate Application Key:**
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=hrms_db
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+    MAIL_MAILER=smtp
+    MAIL_HOST=smtp.mailtrap.io
+    MAIL_PORT=2525
+    MAIL_USERNAME=your_mailtrap_username
+    MAIL_PASSWORD=your_mailtrap_password
+    MAIL_ENCRYPTION=tls
+    MAIL_FROM_ADDRESS="no-reply@hrms.com"
+    MAIL_FROM_NAME="${APP_NAME}"
+    ```
+
+5. **Generate Application Key:**
     ```bash
     php artisan key:generate
     ```
 
-6.  **Run Database Migrations and Seeders:**
-    This command will create all necessary tables and populate them with initial data (roles, permissions, departments, designations, default admin user).
-    **Warning:** This will delete all existing data in your database. Use with caution in development environments.
+6. **Run Migrations and Seeders:**
+    > ⚠️ Warning: This will wipe your DB.
     ```bash
     php artisan migrate:fresh --seed
     ```
-    *(If you only want to run migrations without seeding, use `php artisan migrate`.)*
 
-7.  **Create Storage Symlink:**
-    This links the public storage directory for uploaded files.
+7. **Create Storage Symlink:**
     ```bash
     php artisan storage:link
     ```
 
-8.  **Install Custom Fonts for PDF (Crucial for Arabic PDF Export):**
-    -   Download **Amiri** font files (`.ttf`) from [Google Fonts - Amiri](https://fonts.google.com/specimen/Amiri). Extract them.
-    -   Run the following Artisan command, replacing the paths with your actual `.ttf` file paths:
-        ```bash
-        php artisan dompdf:install-font "Amiri" "C:\path\to\Amiri-Regular.ttf" "C:\path\to\Amiri-Bold.ttf"
-        ```
-    -   Ensure `config/dompdf.php` has `'default_font' => 'Amiri'`, `'unicode_enabled' => true`, and `'enable_remote' => true`.
+8. **Install Fonts for Arabic PDF:**
 
-9.  **Clear Caches:**
+    - Download **Amiri** font from [Google Fonts](https://fonts.google.com/specimen/Amiri)
+    - Run:
+      ```bash
+      php artisan dompdf:install-font "Amiri" "/path/Amiri-Regular.ttf" "/path/Amiri-Bold.ttf"
+      ```
+
+    - Ensure in `config/dompdf.php`:
+      ```php
+      'default_font' => 'Amiri',
+      'unicode_enabled' => true,
+      'enable_remote' => true,
+      ```
+
+9. **Clear Caches:**
     ```bash
     php artisan optimize:clear
-    php artisan config:clear
-    php artisan route:clear
-    php artisan view:clear
-    php artisan cache:clear
-    php artisan permission:cache-clear # For Spatie permissions
+    php artisan permission:cache-clear
     composer dump-autoload
     ```
 
-10. **Start Development Servers:**
-    -   Start the Laravel development server:
-        ```bash
-        php artisan serve
-        ```
-    -   In a **new terminal window**, start the Vite frontend assets compiler:
-        ```bash
-        npm run dev
-        ```
-    -   In a **third terminal window**, start the Queue Worker (for notifications, etc.):
-        ```bash
-        php artisan queue:listen
-        ```
-    Keep `npm run dev` and `php artisan queue:listen` running in the background during development.
+10. **Start the App:**
 
-## Usage
+    - Laravel server:
+      ```bash
+      php artisan serve
+      ```
 
-Access the application in your browser at `http://localhost:8000` (or your configured `APP_URL`).
+    - Frontend dev server (new terminal):
+      ```bash
+      npm run dev
+      ```
 
--   **Login:** Use the default admin user created by the seeder (e.g., `admin@example.com` with password `password`).
--   **Dashboard:** Explore the role-specific dashboards.
--   **Navigation:** Use the sidebar to navigate through modules.
-
-## Roles & Permissions
-
-The system defines three primary roles:
-
--   **Admin:** Full control over all system features, including user and settings management.
--   **Manager:** Manages employees, attendance, leaves, documents, assets, and views reports.
--   **Employee:** Self-service access to own profile, leaves, attendance, documents, and assigned assets.
-
-Permissions are managed via `spatie/laravel-permission`.
-
-## Known Issues
-
--   **Arabic Text Rendering in PDF Exports:** While a fix involving the "Amiri" font and `dompdf:install-font` has been implemented, occasional issues with complex Arabic text shaping or specific character rendering might still occur depending on the server environment. Ensure all `dompdf` configurations are correct and font files are properly installed.
-
-## Contributing
-
-Contributions are welcome! If you find any bugs or have suggestions for improvements, please feel free to open an issue or submit a pull request on the GitHub repository.
-
-## License
-
-This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-## Contact
-
-For any inquiries or feedback, please contact:
-
--   ** Aiman Ramzi Alzubairi **  
--   aymanramzi70@gmail.com
+    - Queue worker (new terminal):
+      ```bash
+      php artisan queue:listen
+      ```
 
 ---
+
+## 👨‍💼 Usage
+
+- Access via `http://localhost:8000`
+- **Default Admin Login:**
+  - Email: `admin@example.com`
+  - Password: `password`
+
+Explore features based on your assigned role.
+
+---
+
+## 🔐 Roles & Permissions
+
+| Role    | Access Level |
+|---------|--------------|
+| Admin   | Full access to all modules |
+| Manager | Access to HR modules and reports |
+| Employee| Limited to personal info, documents, and requests |
+
+Permissions are powered by `spatie/laravel-permission`.
+
+---
+
+## 🐞 Known Issues
+
+- **Arabic PDF Issues:** Use Amiri font and proper DomPDF configuration. Some Arabic rendering issues may occur depending on the server.
+
+---
+
+## 🤝 Contributing
+
+We welcome all contributions!
+
+- Fork the repo
+- Create a new branch
+- Submit your pull request
+
+Or feel free to open an issue for bug reports or feature suggestions.
+
+---
+
+## 📄 License
+
+This project is open-source and licensed under the [MIT License](https://opensource.org/licenses/MIT).
+
+---
+
+## 📬 Contact
+
+**Ayman Ramzi Alzubairi**  
+📧 Email: [aymanramzi70@gmail.com](mailto:aymanramzi70@gmail.com)  
+🔗 GitHub: [aymanramzi70](https://github.com/aymanramzi70)
+
+---
+
+*Thank you for using HRMS!*
